@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ci-eval-gate-threshold-checker"
+version = "0.1.0"
+description = "Evaluates agent benchmark run summaries against multi-metric CI release gates (pass@1 floor, P95 latency cap, cost ceiling)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+ci-eval-gate-threshold-checker = "ci_eval_gate_threshold_checker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ci_eval_gate_threshold_checker*"]
